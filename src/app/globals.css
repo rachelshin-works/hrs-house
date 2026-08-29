@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+:root {
+  --color-text: #000000;
+  --color-text-muted: #b8b8b8;
+  --color-border: #000000;
+  --sidebar-width: 240px;
+  --line-height: 1.15;
+}
+
+@theme inline {
+  --font-sans: var(--font-print-sans), system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-print-sans), system-ui, sans-serif;
+  font-size: 16px;
+  line-height: var(--line-height);
+  color: var(--color-text);
+  background: #ffffff;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+button {
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  color: inherit;
+}
+
+::selection {
+  background: #000;
+  color: #fff;
+}
+
+.page {
+  min-height: 100vh;
+}
+
+.main {
+  margin-left: var(--sidebar-width);
+  width: calc(100vw - var(--sidebar-width));
+  padding: 16px 24px 80px 32px;
+  max-width: none;
+}
+
+@media (max-width: 768px) {
+  .main {
+    margin-left: 0;
+    padding: 24px 20px 60px;
+    padding-top: 200px;
+  }
+}
