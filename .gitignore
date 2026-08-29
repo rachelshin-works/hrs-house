@@ -41,3 +41,6 @@ next-env.d.ts
 # sanity cms backups (local only — run npm run seed:backup)
 /scripts/seed-backup.tar.gz
 /scripts/backups/
+
+#font file
+/fonts/
