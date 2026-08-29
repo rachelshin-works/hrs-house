@@ -1,12 +1,12 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import type { Category, Project, SortDirection, SortField } from "@/types";
 import { formatCategories, projectHasCategory } from "@/types";
 import { CategoryFilter } from "./CategoryFilter";
 import { ProjectDetail } from "./ProjectDetail";
 import { useColorTheme } from "./ColorThemeProvider";
-import { getColorForTag } from "@/lib/colors";
+import { compareTags, getColorForTag } from "@/lib/colors";
 
 interface Props {
   projects: Project[];
@@ -38,7 +38,7 @@ function compareProjects(
 
   switch (field) {
     case "tag":
-      result = a.tag.localeCompare(b.tag);
+      result = compareTags(a.tag, b.tag);
       break;
     case "title":
       result = a.title.localeCompare(b.title);
@@ -49,6 +49,76 @@ function compareProjects(
   }
 
   return direction === "asc" ? result : -result;
+}
+
+const DETAIL_TRANSITION_MS = 250;
+
+function useCollapse(open: boolean, duration = DETAIL_TRANSITION_MS) {
+  const [rendered, setRendered] = useState(open);
+  const [expanded, setExpanded] = useState(open);
+
+  useEffect(() => {
+    if (open) {
+      setRendered(true);
+      const frame = requestAnimationFrame(() => {
+        requestAnimationFrame(() => setExpanded(true));
+      });
+      return () => cancelAnimationFrame(frame);
+    }
+
+    setExpanded(false);
+  }, [open]);
+
+  useEffect(() => {
+    if (open || !rendered) return;
+
+    const timer = window.setTimeout(() => setRendered(false), duration);
+    return () => window.clearTimeout(timer);
+  }, [open, rendered, duration]);
+
+  return { rendered, expanded };
+}
+
+function CollapsibleDetailPanel({
+  open,
+  children,
+}: {
+  open: boolean;
+  children: ReactNode;
+}) {
+  const { rendered, expanded } = useCollapse(open);
+
+  if (!rendered) return null;
+
+  return (
+    <div className={`detail-panel ${expanded ? "open" : ""}`}>
+      <div className="detail-panel-inner">{children}</div>
+
+      <style jsx>{`
+        .detail-panel {
+          display: grid;
+          grid-template-rows: 0fr;
+          opacity: 0;
+          transform: translateY(-4px);
+          transition:
+            grid-template-rows 0.25s ease,
+            opacity 0.25s ease,
+            transform 0.25s ease;
+        }
+
+        .detail-panel.open {
+          grid-template-rows: 1fr;
+          opacity: 1;
+          transform: translateY(0);
+        }
+
+        .detail-panel-inner {
+          overflow: hidden;
+          min-height: 0;
+        }
+      `}</style>
+    </div>
+  );
 }
 
 export function ProjectIndex({ projects, categories }: Props) {
@@ -148,11 +218,9 @@ export function ProjectIndex({ projects, categories }: Props) {
                 </span>
               </button>
 
-              {isActive && (
-                <div className="detail-panel">
-                  <ProjectDetail project={project} />
-                </div>
-              )}
+              <CollapsibleDetailPanel open={isActive}>
+                <ProjectDetail project={project} />
+              </CollapsibleDetailPanel>
             </div>
           );
         })}
@@ -166,8 +234,12 @@ export function ProjectIndex({ projects, categories }: Props) {
         .table-header,
         .table-row {
           display: grid;
-          grid-template-columns: 64px 1fr 100px 220px;
-          gap: 24px;
+          grid-template-columns:
+            var(--table-col-tag)
+            var(--table-col-projects)
+            var(--table-col-year)
+            var(--table-col-categories);
+          gap: var(--table-gap);
           align-items: baseline;
           text-align: left;
           width: 100%;
@@ -220,10 +292,22 @@ export function ProjectIndex({ projects, categories }: Props) {
 
         .col-year {
           text-align: left;
+          min-width: 0;
         }
 
         .col-categories {
           text-align: right;
+          min-width: 0;
+        }
+
+        .table-header .col-categories {
+          overflow: visible;
+        }
+
+        .table-row .col-categories {
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
         }
 
         .subtitle {
@@ -239,28 +323,30 @@ export function ProjectIndex({ projects, categories }: Props) {
           opacity: 0.3;
         }
 
-        .detail-panel {
-          grid-column: 1 / -1;
-          padding-left: 88px;
-          padding-right: 0;
-        }
-
         .table-row-wrapper {
           border-bottom: none;
+          width: 100%;
         }
 
-        @media (max-width: 900px) {
+        @media (max-width: 768px) {
           .table-header,
           .table-row {
-            grid-template-columns: 36px 1fr 60px;
+            width: 100%;
           }
 
-          .col-categories {
-            display: none;
+          .table-header {
+            padding-top: 0;
           }
 
-          .detail-panel {
-            padding-left: 0;
+          .col-tag {
+            min-width: 0;
+          }
+
+          .table-row .col-categories {
+            overflow: visible;
+            text-overflow: unset;
+            white-space: normal;
+            word-break: break-word;
           }
         }
       `}</style>

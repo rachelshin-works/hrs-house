@@ -86,11 +86,14 @@ export function CategoryFilter({
         .category-filter {
           position: relative;
           text-align: right;
+          width: 100%;
         }
 
         .filter-trigger {
           font-size: 16px;
           text-align: right;
+          width: 100%;
+          white-space: nowrap;
         }
 
         .filter-trigger.active {
@@ -135,6 +138,12 @@ export function CategoryFilter({
           font-weight: normal;
           text-decoration: underline;
           text-underline-offset: 2px;
+        }
+
+        @media (max-width: 768px) {
+          .filter-selected {
+            display: none;
+          }
         }
       `}</style>
     </div>

@@ -1,12 +1,21 @@
 import type { PortableTextBlock } from "@portabletext/types";
 
 export interface ProjectImage {
+  _key?: string;
   asset: {
     _ref: string;
     _type: "reference";
   };
   alt?: string;
   layout?: "full" | "half";
+  order?: number;
+}
+
+export interface ProjectDetailRow {
+  _key?: string;
+  label: string;
+  value: string;
+  link?: string;
 }
 
 export interface Category {
@@ -34,12 +43,20 @@ export interface Project {
   order?: number;
   slug: { current: string };
   description?: PortableTextBlock[];
+  details?: ProjectDetailRow[];
   url?: string;
   images?: ProjectImage[];
 }
 
+export interface SidebarLinkItem {
+  label: string;
+  url: string;
+  previewImage?: ProjectImage;
+}
+
 export interface SiteSettings {
   sidebarText?: string;
+  sidebarLinks?: SidebarLinkItem[];
   sidebarLink?: string;
   sidebarLinkLabel?: string;
 }

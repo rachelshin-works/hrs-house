@@ -6,6 +6,11 @@
   --color-border: #000000;
   --sidebar-width: 240px;
   --line-height: 1.15;
+  --table-col-tag: 64px;
+  --table-col-projects: minmax(0, 1fr);
+  --table-col-year: minmax(48px, min(100px, 10vw));
+  --table-col-categories: minmax(80px, min(220px, 20vw));
+  --table-gap: clamp(8px, 2vw, 24px);
 }
 
 @theme inline {
@@ -61,9 +66,14 @@ button {
 }
 
 @media (max-width: 768px) {
+  .page {
+    display: flex;
+    flex-direction: column;
+  }
+
   .main {
     margin-left: 0;
-    padding: 24px 20px 60px;
-    padding-top: 200px;
+    width: 100%;
+    padding: 0 20px 60px;
   }
 }

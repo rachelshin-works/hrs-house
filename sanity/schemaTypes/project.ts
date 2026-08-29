@@ -87,15 +87,58 @@ export const projectType = defineType({
       ],
     }),
     defineField({
+      name: "details",
+      title: "Project Details",
+      type: "array",
+      description:
+        'Metadata shown aligned with the year and categories columns (e.g. client, duration, url). Drag to reorder.',
+      of: [
+        defineArrayMember({
+          type: "object",
+          name: "projectDetail",
+          fields: [
+            defineField({
+              name: "label",
+              title: "Label",
+              type: "string",
+              description: 'Header text (e.g. "client", "duration", "url")',
+              validation: (Rule) => Rule.required(),
+            }),
+            defineField({
+              name: "value",
+              title: "Content",
+              type: "text",
+              rows: 2,
+              validation: (Rule) => Rule.required(),
+            }),
+            defineField({
+              name: "link",
+              title: "Link URL",
+              type: "url",
+              description: "Optional — turns the content into a clickable link",
+            }),
+          ],
+          preview: {
+            select: { title: "label", subtitle: "value" },
+          },
+        }),
+      ],
+    }),
+    defineField({
       name: "url",
-      title: "Project URL",
+      title: "Project URL (legacy)",
       type: "url",
-      description: "External link displayed below the description",
+      description: "Deprecated — add a url row in Project Details instead",
+      hidden: true,
     }),
     defineField({
       name: "images",
       title: "Images",
       type: "array",
+      description: "Drag images to reorder. Order is preserved on the site.",
+      options: {
+        layout: "grid",
+      },
       of: [
         defineArrayMember({
           type: "image",
@@ -118,6 +161,13 @@ export const projectType = defineType({
                 layout: "radio",
               },
               initialValue: "full",
+            }),
+            defineField({
+              name: "order",
+              title: "Order",
+              type: "number",
+              description: "Optional manual sort. Leave at 0 to use drag order.",
+              initialValue: 0,
             }),
           ],
         }),

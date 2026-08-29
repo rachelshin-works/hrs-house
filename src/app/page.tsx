@@ -17,7 +17,12 @@ import {
 import { isSanityConfigured } from "../../sanity/env";
 import type { Category, ColorPack, Project, SiteSettings } from "@/types";
 
-export const revalidate = 60;
+const isProduction = process.env.NODE_ENV === "production";
+const fetchOptions = isProduction
+  ? { next: { revalidate: 60 } as const }
+  : { cache: "no-store" as const };
+
+export const revalidate = isProduction ? 60 : 0;
 
 async function getData(): Promise<{
   projects: Project[];
@@ -35,12 +40,10 @@ async function getData(): Promise<{
   }
 
   const [projects, categories, colorPacks, settings] = await Promise.all([
-    client.fetch<Project[]>(projectsQuery, {}, { next: { revalidate: 60 } }),
-    client.fetch<Category[]>(categoriesQuery, {}, { next: { revalidate: 60 } }),
-    client.fetch<ColorPack[]>(colorPacksQuery, {}, { next: { revalidate: 60 } }),
-    client.fetch<SiteSettings | null>(siteSettingsQuery, {}, {
-      next: { revalidate: 60 },
-    }),
+    client.fetch<Project[]>(projectsQuery, {}, fetchOptions),
+    client.fetch<Category[]>(categoriesQuery, {}, fetchOptions),
+    client.fetch<ColorPack[]>(colorPacksQuery, {}, fetchOptions),
+    client.fetch<SiteSettings | null>(siteSettingsQuery, {}, fetchOptions),
   ]);
 
   return {

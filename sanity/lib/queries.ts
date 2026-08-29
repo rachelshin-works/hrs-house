@@ -34,11 +34,19 @@ export const projectsQuery = groq`
     order,
     slug,
     description,
+    details[] {
+      _key,
+      label,
+      value,
+      link
+    },
     url,
     images[] {
-      asset->,
+      _key,
+      order,
       alt,
-      layout
+      layout,
+      asset->
     }
   }
 `;
@@ -46,6 +54,13 @@ export const projectsQuery = groq`
 export const siteSettingsQuery = groq`
   *[_type == "siteSettings"][0] {
     sidebarText,
+    sidebarLinks[] {
+      label,
+      url,
+      previewImage {
+        asset->
+      }
+    },
     sidebarLink,
     sidebarLinkLabel
   }

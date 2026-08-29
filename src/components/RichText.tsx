@@ -24,11 +24,15 @@ export function RichText({ value }: Props) {
     <div className="rich-text">
       <PortableText value={value} components={components} />
       <style jsx>{`
+        .rich-text {
+          width: 100%;
+        }
+
         .rich-text :global(.detail-paragraph) {
           margin: 0 0 1em;
           font-size: 16px;
           line-height: 1.35;
-          max-width: 720px;
+          max-width: 100%;
         }
         .rich-text :global(.detail-paragraph:last-child) {
           margin-bottom: 0;

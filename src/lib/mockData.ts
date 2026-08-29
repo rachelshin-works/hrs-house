@@ -1,11 +1,11 @@
 import type { Category, ColorPack, Project, SiteSettings } from "@/types";
 
 export const mockColorPacks: ColorPack[] = [
-  { _id: "pack-1", title: "Pack 1", hColor: "660000", rColor: "E5D200", sColor: "8C8C8C", order: 0 },
-  { _id: "pack-2", title: "Pack 2", hColor: "FF6A00", rColor: "07D700", sColor: "321D00", order: 1 },
-  { _id: "pack-3", title: "Pack 3", hColor: "001AFF", rColor: "FFA6F0", sColor: "757575", order: 2 },
-  { _id: "pack-4", title: "Pack 4", hColor: "803500", rColor: "FF00EA", sColor: "37FF00", order: 3 },
-  { _id: "pack-5", title: "Pack 5", hColor: "FF0004", rColor: "FF8183", sColor: "4B0001", order: 4 },
+  { _id: "pack-1", title: "Pack 1", hColor: "E5D200", rColor: "8C8C8C", sColor: "660000", order: 0 },
+  { _id: "pack-2", title: "Pack 2", hColor: "07D700", rColor: "321D00", sColor: "FF6A00", order: 1 },
+  { _id: "pack-3", title: "Pack 3", hColor: "FFA6F0", rColor: "757575", sColor: "001AFF", order: 2 },
+  { _id: "pack-4", title: "Pack 4", hColor: "FF00EA", rColor: "37FF00", sColor: "803500", order: 3 },
+  { _id: "pack-5", title: "Pack 5", hColor: "FF8183", rColor: "4B0001", sColor: "FF0004", order: 4 },
 ];
 
 export const mockCategories: Category[] = [
@@ -15,6 +15,7 @@ export const mockCategories: Category[] = [
   { _id: "cat-installation", title: "installation" },
   { _id: "cat-creative-direction", title: "creative direction" },
   { _id: "cat-acknowledgement", title: "acknowledgement" },
+  { _id: "cat-exhibition-design", title: "exhibition design" },
 ];
 
 function cat(id: string): Category {
@@ -25,13 +26,31 @@ function cat(id: string): Category {
 
 export const mockProjects: Project[] = [
   {
-    _id: "mock-1",
+    _id: "mock-perspective",
     tag: "h",
+    title: "perspective",
+    year: "2026",
+    categories: [cat("cat-exhibition-design")],
+    slug: { current: "perspective" },
+    order: 0,
+    details: [
+      { label: "client", value: "Example Client" },
+      { label: "duration", value: "2026" },
+      {
+        label: "url",
+        value: "example.com/perspective",
+        link: "https://example.com/perspective",
+      },
+    ],
+  },
+  {
+    _id: "mock-1",
+    tag: "s",
     title: "undocumented seatings",
     year: "2026",
     categories: [cat("cat-web"), cat("cat-research")],
     slug: { current: "undocumented-seatings" },
-    order: 0,
+    order: 1,
     description: [
       {
         _type: "block",
@@ -52,7 +71,7 @@ export const mockProjects: Project[] = [
   },
   {
     _id: "mock-2",
-    tag: "r",
+    tag: "h",
     title: "'gmtc sessions' by jenny wu",
     subtitle: "gmtc-golden monkey trading company",
     year: "2025-",
@@ -62,7 +81,7 @@ export const mockProjects: Project[] = [
   },
   {
     _id: "mock-3",
-    tag: "h",
+    tag: "s",
     title: "centrifugal island",
     year: "2025",
     categories: [cat("cat-web")],
@@ -71,7 +90,7 @@ export const mockProjects: Project[] = [
   },
   {
     _id: "mock-4",
-    tag: "r",
+    tag: "h",
     title: "pixel intaglio",
     year: "2025",
     categories: [cat("cat-web"), cat("cat-installation")],
@@ -80,7 +99,7 @@ export const mockProjects: Project[] = [
   },
   {
     _id: "mock-5",
-    tag: "s",
+    tag: "r",
     title: "sounds of 10",
     year: "2024",
     categories: [cat("cat-web"), cat("cat-installation")],
@@ -89,7 +108,7 @@ export const mockProjects: Project[] = [
   },
   {
     _id: "mock-6",
-    tag: "r",
+    tag: "h",
     title: "site curation",
     year: "2024",
     categories: [cat("cat-web"), cat("cat-editorial-design")],
@@ -98,7 +117,7 @@ export const mockProjects: Project[] = [
   },
   {
     _id: "mock-7",
-    tag: "h",
+    tag: "s",
     title: "audible",
     year: "2024",
     categories: [cat("cat-web"), cat("cat-editorial-design")],
@@ -107,7 +126,7 @@ export const mockProjects: Project[] = [
   },
   {
     _id: "mock-8",
-    tag: "r",
+    tag: "h",
     title: "monkey tail bag",
     year: "2024",
     categories: [cat("cat-creative-direction")],
@@ -116,7 +135,7 @@ export const mockProjects: Project[] = [
   },
   {
     _id: "mock-9",
-    tag: "s",
+    tag: "r",
     title: "posters",
     year: "2024",
     categories: [cat("cat-web"), cat("cat-editorial-design")],
@@ -136,6 +155,15 @@ export const mockProjects: Project[] = [
 
 export const mockSiteSettings: SiteSettings = {
   sidebarText:
-    "this clock runs based on the real clock, and it's been surveilled like a coffee pot which was the inspiration of the webcam. you can check its existence in here.",
-  sidebarLinkLabel: "in here",
+    "this clock synchronizes with the real clock, and it's been surveilled like a coffee pot which was the inspiration of the webcam. you can check its existence in here.",
+  sidebarLinks: [
+    {
+      label: "coffee pot",
+      url: "https://en.wikipedia.org/wiki/Trojan_Room_coffee_pot",
+    },
+    {
+      label: "in here",
+      url: "https://example.com/clock",
+    },
+  ],
 };
