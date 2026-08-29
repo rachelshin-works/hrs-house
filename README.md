@@ -1,13 +1,13 @@
 # Rachel Portfolio Website
 
-포트폴리오 웹사이트 — Sanity CMS + Next.js
+Portfolio website — Sanity CMS + Next.js
 
-## 시작하기
+## Getting Started
 
-### 1. Sanity 프로젝트 생성
+### 1. Create a Sanity Project
 
-1. [sanity.io/manage](https://www.sanity.io/manage)에서 새 프로젝트 생성
-2. `.env.local` 파일 생성:
+1. Create a new project at [sanity.io/manage](https://www.sanity.io/manage)
+2. Create a `.env.local` file:
 
 ```
 NEXT_PUBLIC_SANITY_PROJECT_ID=your_project_id
@@ -15,59 +15,98 @@ NEXT_PUBLIC_SANITY_DATASET=production
 NEXT_PUBLIC_SANITY_API_VERSION=2024-08-28
 ```
 
-3. CORS 설정:
+3. Configure CORS:
+
 ```bash
 npx sanity cors add http://localhost:3000 --credentials
 ```
 
-4. 스키마 배포:
+4. Deploy the schema:
+
 ```bash
 npx sanity schema deploy
 ```
 
-### 2. 개발 서버 실행
+### 2. Run the Development Server
 
 ```bash
-# 웹사이트 (localhost:3000)
+# Website (localhost:3000)
 npm run dev
 
-# Sanity Studio (localhost:3333) — CMS 관리
+# Sanity Studio (localhost:3333) — CMS management
 npm run studio
 ```
 
-Studio는 `/studio` 경로에서도 접근 가능합니다.
+Studio is also available at `/studio`.
 
-## CMS 구조
+## CMS Structure
 
-### Project (프로젝트)
+### Project
 
-| 필드 | 타입 | 설명 |
-|------|------|------|
-| `tag` | string | 단일 문자 식별자 (h, r, s, *) |
-| `title` | string | 프로젝트 제목 |
-| `subtitle` | string | 제목 뒤 `\|` 로 표시되는 부제 |
-| `year` | string | 연도 (예: 2026, 2025-) |
-| `categories` | string[] | 카테고리 목록 |
-| `order` | number | 인덱스 정렬 순서 |
-| `description` | Portable Text | 상세 설명 (행 클릭 시 표시) |
-| `url` | url | 외부 링크 |
-| `images` | image[] | 이미지 갤러리 (full / half 레이아웃) |
+| Field | Type | Description |
+|------|------|-------------|
+| `tag` | string | Single-character identifier (h, r, s, *) |
+| `title` | string | Project title |
+| `subtitle` | string | Subtitle shown after `\|` in the title |
+| `year` | string | Year (e.g. 2026, 2025-) |
+| `categories` | references | Category references |
+| `order` | number | Sort order in the index |
+| `description` | Portable Text | Detail text shown when a row is expanded |
+| `url` | url | External link |
+| `images` | image[] | Image gallery (full / half layout) |
 
-### Site Settings (사이트 설정)
+### Category
 
-| 필드 | 타입 | 설명 |
-|------|------|------|
-| `sidebarText` | text | 사이드바 설명 텍스트 |
-| `sidebarLink` | url | 사이드바 링크 URL |
-| `sidebarLinkLabel` | string | 링크 텍스트 (예: "in here") |
+| Field | Type | Description |
+|------|------|-------------|
+| `title` | string | Category name (e.g. web, research) |
+| `slug` | slug | URL-friendly identifier |
+| `order` | number | Sort order in the filter list |
 
-## 폰트
+### Color Pack
 
-Print Sans (`font/FAIRE-PrintSans-Regular.woff2`) — `public/fonts/`에 복사됨
+| Field | Type | Description |
+|------|------|-------------|
+| `title` | string | Pack name |
+| `hColor` | string | Color for the "hebin" clock hand |
+| `rColor` | string | Color for the "rachel" clock hand |
+| `sColor` | string | Color for the "shin" clock hand |
+| `order` | number | Sort order |
 
-## 동작
+### Site Settings
 
-- 홈페이지: 프로젝트 인덱스 테이블 (tag, projects, year, categories)
-- 행 클릭: 해당 프로젝트 상세 내용(텍스트, URL, 이미지)이 아래에 펼쳐짐
-- 다른 행: 회색으로 dim 처리
-- 컬럼 헤더 클릭: 정렬
+| Field | Type | Description |
+|------|------|-------------|
+| `sidebarText` | text | Sidebar description text |
+| `sidebarLink` | url | Sidebar link URL |
+| `sidebarLinkLabel` | string | Link label (e.g. "in here") |
+
+## Font
+
+Print Sans (`font/FAIRE-PrintSans-Regular.woff2`) — copied to `public/fonts/`
+
+## Behavior
+
+- Homepage: project index table (tag, projects, year, categories)
+- Row click: expands project details (text, URL, images) below the row
+- Other rows: dimmed to gray
+- Column header click: sort
+- Clock logo: live EST clock with rotating tag-colored labels
+
+## CMS Backup & Seed
+
+| Command | Safety | Purpose |
+|---------|--------|---------|
+| `npm run seed:backup` | Safe | Export published Studio content + images to a local backup |
+| `npm run seed:restore` | Requires typing `RESET` | Restore CMS from the latest backup |
+| `npm run seed:reset` | Requires typing `RESET` | Overwrite CMS with text-only `seed.ndjson` (images not included) |
+| `npm run seed` | Safe | Import missing seed documents only |
+| `npm run dev` | Safe | Does not modify CMS data |
+
+After editing content in Studio, publish your changes, then run:
+
+```bash
+npm run seed:backup
+```
+
+Backups are stored locally in `scripts/seed-backup.tar.gz` and `scripts/backups/` (gitignored).
